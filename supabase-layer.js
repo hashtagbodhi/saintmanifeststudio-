@@ -33,16 +33,26 @@
   function askEmail(msg) {
     gate(c => {
       c.append(el('h1', { textContent: 'Saint Manifest studio', style: 'font:400 34px/1.1 Signifier,Georgia,serif;margin:0 0 8px' }));
-      c.append(el('p', { textContent: msg || 'Sign in with your email. We will send you a link.', style: 'margin:0' }));
+      c.append(el('p', { textContent: msg || 'Sign in with your email and password.', style: 'margin:0' }));
       const i = inp('you@email.com', 'email'); c.append(i);
+      const pw = inp('Password', 'password'); pw.autocomplete = 'current-password'; c.append(pw);
       const note = el('p', { style: 'margin:10px 0 0;min-height:22px;font-size:14px' });
-      c.append(btn('Send me a sign-in link', async () => {
+      const go = async () => {
         const email = i.value.trim(); if (!/^\S+@\S+\.\S+$/.test(email)) { note.textContent = 'Enter a valid email.'; return; }
+        if (!pw.value) { note.textContent = 'Enter your password.'; return; }
+        note.textContent = 'Signing in…';
+        const { error } = await sb.auth.signInWithPassword({ email, password: pw.value });
+        if (error) note.textContent = /invalid/i.test(error.message) ? 'That email or password is not right.' : 'Could not sign in. ' + error.message;
+      };
+      pw.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+      c.append(btn('Sign in', go));
+      c.append(el('button', { type: 'button', textContent: 'Email me a sign-in link instead', style: 'background:none;border:0;color:#1F3BB3;text-decoration:underline;margin-top:14px;font:15px Inter,system-ui,sans-serif;cursor:pointer', onclick: async () => {
+        const email = i.value.trim(); if (!/^\S+@\S+\.\S+$/.test(email)) { note.textContent = 'Enter a valid email first.'; return; }
         note.textContent = 'Sending…';
         const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
         if (error) { note.textContent = 'Could not send the link. ' + error.message; return; }
         askCode(email);
-      }));
+      } }));
       c.append(note);
     });
   }
