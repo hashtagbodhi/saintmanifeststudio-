@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<title>{{subject}}</title>
+<!--
+  SAINT MANIFEST · LETTER MASTER TEMPLATE
+  The studio app fills every {{slot}} each week. To change the design, edit
+  this file (from Claude Design) and keep the slot names and the PRODUCT markers.
+  Slots: subject, preheader, issue, statement, greeting, letter, practice,
+  closing, studio_title, studio_sub, products, offer, cta_text, cta_url, home_url
+  Product slots (inside the PRODUCT markers): p_url, p_img, p_alt, p_name, p_line
+-->
+<style>
+  body { margin:0 !important; padding:0 !important; background:#E9E8E3; }
+  table { border-collapse:collapse; }
+  img { border:0; display:block; line-height:100%; outline:none; text-decoration:none; }
+  a { color:#1F3BB3; }
+  @media only screen and (max-width:620px) {
+    .wrap { width:100% !important; }
+    .pad { padding-left:28px !important; padding-right:28px !important; }
+    .statement { font-size:34px !important; line-height:40px !important; }
+    .col { display:block !important; width:100% !important; padding:0 0 32px 0 !important; }
+    .col img { width:100% !important; max-width:320px !important; height:auto !important; margin:0 auto !important; }
+    .col-text { text-align:center !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background:#E9E8E3;">
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#E9E8E3; opacity:0;">{{preheader}}&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#E9E8E3;">
+<tr><td align="center" style="padding:32px 12px;">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; background:#F4F4F2;">
+  <tr>
+    <td class="pad" align="center" style="padding:40px 56px 32px;">
+      <p style="margin:0; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:19px; line-height:26px; color:#1F3BB3;">Letters from Saint Manifest</p>
+      <p style="margin:10px 0 0; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; line-height:16px; letter-spacing:3px; text-transform:uppercase; color:#5F72C6;">{{issue}}</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" align="center" bgcolor="#1F3BB3" style="background:#1F3BB3; padding:72px 56px;">
+      <p class="statement" style="margin:0; font-family:Georgia,'Times New Roman',serif; font-size:42px; line-height:48px; color:#FFFFFF; font-weight:normal;">{{statement}}</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" style="padding:56px 64px 8px;">
+      <p style="margin:0 0 24px; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:21px; line-height:30px; color:#1F3BB3;">{{greeting}}</p>
+      {{letter}}
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" style="padding:0 64px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #C9CFE5; border-bottom:1px solid #C9CFE5;">
+        <tr>
+          <td style="padding:26px 0 28px;">
+            <p style="margin:0 0 12px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; line-height:16px; letter-spacing:3px; text-transform:uppercase; color:#5F72C6;">A practice for this week</p>
+            <p style="margin:0; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:18px; line-height:29px; color:#1F3BB3;">{{practice}}</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" style="padding:36px 64px 64px;">
+      <p style="margin:0 0 28px; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:29px; color:#1F3BB3;">{{closing}}</p>
+      <p style="margin:0; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:26px; color:#5F72C6;">with care,</p>
+      <p style="margin:4px 0 0; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:30px; line-height:38px; color:#1F3BB3;">Manifest</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" style="padding:0 56px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #C9CFE5; font-size:0; line-height:0;">&nbsp;</td></tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" align="center" style="padding:44px 56px 36px;">
+      <p style="margin:0 0 14px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; line-height:16px; letter-spacing:3px; text-transform:uppercase; color:#5F72C6;">From the studio</p>
+      <p style="margin:0; font-family:Georgia,'Times New Roman',serif; font-size:22px; line-height:30px; color:#1F3BB3;">{{studio_title}}</p>
+      <p style="margin:12px 0 0; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:14px; line-height:22px; color:#5F72C6;">{{studio_sub}}</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" style="padding:0 40px 8px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+{{products}}
+<!--PRODUCT-->
+          <td class="col" width="33%" valign="top" style="padding:0 8px;">
+            <a href="{{p_url}}" target="_blank" style="text-decoration:none;"><img src="{{p_img}}" width="160" alt="{{p_alt}}" style="width:160px; height:auto; background:#E9E8E3;"></a>
+            <p class="col-text" style="margin:14px 0 2px; font-family:Georgia,'Times New Roman',serif; font-size:17px; line-height:23px; color:#1F3BB3;">{{p_name}}</p>
+            <p class="col-text" style="margin:0; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:13px; line-height:20px; color:#5F72C6;">{{p_line}}</p>
+          </td>
+<!--/PRODUCT-->
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" align="center" style="padding:28px 56px 64px;">
+      <p style="margin:0 0 28px; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:16px; line-height:25px; color:#1F3BB3;">{{offer}}</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="center" style="border-radius:999px;">
+            <a href="{{cta_url}}" target="_blank" style="display:inline-block; padding:13px 30px; border:1px solid #1F3BB3; border-radius:999px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; line-height:16px; letter-spacing:2.5px; text-transform:uppercase; color:#1F3BB3; text-decoration:none;">{{cta_text}}</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td class="pad" align="center" bgcolor="#1F3BB3" style="background:#1F3BB3; padding:52px 56px 48px;">
+      <p style="margin:0; font-family:Georgia,'Times New Roman',serif; font-size:24px; line-height:30px; color:#FFFFFF;">saint&middot;manifest</p>
+      <p style="margin:6px 0 28px; font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:16px; line-height:22px; color:#BCC4E8;">everything is dharma</p>
+      <p style="margin:0 0 28px; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:11px; line-height:16px; letter-spacing:2.5px; text-transform:uppercase;">
+        <a href="{{home_url}}" target="_blank" style="color:#FFFFFF; text-decoration:none;">Shop</a>
+        <span style="color:#BCC4E8;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+        <a href="https://www.instagram.com/saint.manifest/" target="_blank" style="color:#FFFFFF; text-decoration:none;">Instagram</a>
+      </p>
+      <p style="margin:0; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:12px; line-height:19px; color:#BCC4E8;">You are receiving Letters from Saint Manifest because you signed up at saintmanifest.com.<br>
+        <a href="[[unsubscribe_link]]" style="color:#BCC4E8; text-decoration:underline;">Unsubscribe</a>
+      </p>
+    </td>
+  </tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
