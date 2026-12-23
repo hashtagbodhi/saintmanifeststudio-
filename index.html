@@ -1,4 +1,4 @@
-<title>Saint Manifest studio</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Saint Manifest studio</title>
 <meta name="claude:search" content="An Instagram studio for running one brand: a content calendar with approvals, an ideas board, swipeable post previews with captions and songs, and a live profile grid synced from Instagram. A home dashboard shows each person’s next step and what the other did. Insights hold a weekly and monthly review with references from other accounts, shop and ads. Letters is a weekly newsletter editor that fills a master email template and creates, tests, schedules and tracks it in Omnisend.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1343,6 +1343,50 @@ em.low,em.off{font-style:normal;color:var(--rv);font-weight:600}em.out{font-styl
 .cvcard a.btn{text-decoration:none}.cvhint{margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--sub)}
 #ctx a[role=menuitem]{text-decoration:none;color:inherit}
 @media(min-width:1100px){.pl2.msec{display:block;max-width:880px}.pl2.msec .plc{position:static}.msec .pll{margin-top:8px}}
+
+/* ===== Liquid Glass layer (Apple HIG: glass only on the floating, functional layer; content stays flat) ===== */
+:root{--gl:light-dark(rgba(255,255,255,.66),rgba(34,34,38,.58));--gl-strong:light-dark(rgba(255,255,255,.82),rgba(30,30,34,.80));--gl-edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--gl-line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.10));--gl-sh:light-dark(0 8px 32px rgba(15,23,60,.10),0 8px 32px rgba(0,0,0,.45));--gl-blur:blur(28px) saturate(1.9);--spring:cubic-bezier(.32,1.28,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
+.top,.tabs,.tray,.pbar,.shead{background:var(--gl);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
+.top{border-bottom:.5px solid var(--gl-line);box-shadow:inset 0 -1px 0 var(--gl-edge)}
+.tabs{border-top:.5px solid var(--gl-line);box-shadow:inset 0 1px 0 var(--gl-edge),0 -8px 30px rgba(15,23,60,.06)}
+.tab{border-radius:14px;transition:color .2s var(--ease),transform .35s var(--spring)}
+.tab:active{transform:scale(.92)}
+.tab[aria-current=page]{color:var(--blue)}
+.tab svg{transition:transform .35s var(--spring)}.tab[aria-current=page] svg{transform:translateY(-1px)}
+.tray{border-top:.5px solid var(--gl-line);box-shadow:inset 0 1px 0 var(--gl-edge),0 -10px 34px rgba(15,23,60,.08);border-radius:22px 22px 0 0}
+.tri{border-radius:12px;box-shadow:0 0 0 .5px var(--gl-line),0 2px 8px rgba(15,23,60,.12);transition:transform .35s var(--spring),box-shadow .2s}
+.tri:active{transform:scale(.95)}
+.trd{background:rgba(20,20,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tray select,.sbtn,.chip,.seg,.pseg2{border-radius:999px}
+.seg button[aria-pressed=true],.pseg2 a[aria-current=page]{background:var(--gl-strong);box-shadow:0 1px 0 var(--gl-edge) inset,0 2px 8px rgba(15,23,60,.14),0 0 0 .5px var(--gl-line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pseg2 a,.seg button{transition:background .25s var(--ease),color .2s,transform .3s var(--spring)}
+.pseg2 a:active,.seg button:active{transform:scale(.96)}
+.pnew,.fab,.newb{background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 88%,#fff),var(--blue));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12),0 6px 18px rgba(31,59,179,.30);transition:transform .35s var(--spring),box-shadow .2s}
+.pnew:active,.fab:active,.newb:active{transform:scale(.95)}
+.scrim{background:rgba(10,12,30,.34);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+.sheet,#spBox{background:var(--gl-strong);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border:.5px solid var(--gl-line);box-shadow:inset 0 1px 0 var(--gl-edge),0 24px 80px rgba(10,12,30,.28);border-radius:28px 28px 0 0}
+@media(min-width:700px){.sheet,#spBox{border-radius:28px}}
+.sheet.wide .media{border-radius:0}
+.shead{border-bottom:.5px solid var(--gl-line)}
+.grab{width:40px;height:5px;background:color-mix(in srgb,var(--sub) 45%,transparent)}
+.toast{background:light-dark(rgba(28,28,32,.82),rgba(60,60,66,.78));color:#fff;-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border:.5px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:0 10px 34px rgba(10,12,30,.30)}
+.panel,.card{border:.5px solid var(--gl-line);border-radius:20px}
+@media(min-width:900px){
+.tabs{left:12px;top:12px;bottom:12px;border:.5px solid var(--gl-line);border-radius:26px;width:232px;box-shadow:inset 0 1px 0 var(--gl-edge),var(--gl-sh)}
+.tab{border-radius:16px;min-height:46px;margin:1px 0}
+.tab:hover{background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.tab[aria-current=page]{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+.tray{left:256px;right:12px;bottom:12px;border:.5px solid var(--gl-line);border-radius:24px;box-shadow:inset 0 1px 0 var(--gl-edge),var(--gl-sh);padding-bottom:10px}
+.trh{cursor:pointer}.trt{cursor:pointer}
+.tray .trl{transition:max-height .45s var(--spring)}
+.tray.wide .trl{flex-wrap:wrap;max-height:178px;overflow-x:hidden;overflow-y:auto;align-content:flex-start;scrollbar-width:thin}
+.tray.wide .trsep{flex-basis:1px}
+.tray:not(.wide) .trgrab::after{transform:rotate(-135deg);top:9px}
+body:has(.tray.wide) .app{padding-bottom:300px}
+}
+@media(prefers-reduced-transparency:reduce){:root{--gl:var(--bg);--gl-strong:var(--bg)}.top,.tabs,.tray,.pbar,.shead,.sheet,#spBox,.scrim,.toast{-webkit-backdrop-filter:none;backdrop-filter:none}.scrim{background:rgba(0,0,0,.55)}.toast{background:var(--ink);color:var(--bg)}}
+@media(prefers-contrast:more){:root{--gl-line:light-dark(rgba(0,0,0,.45),rgba(255,255,255,.5))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1453,7 +1497,7 @@ const lday=t=>{const d=new Date(t);return dstr(d)};
 function spr(m,cls){const S=LIVE.sprite,rows=Math.ceil(LIVE.media.length/S.cols),c=m.i%S.cols,r=Math.floor(m.i/S.cols);return `<span class="spr ${cls||''}" style="background-size:${S.cols*100}% ${rows*100}%;background-position:${S.cols>1?c/(S.cols-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%" aria-hidden="true"></span>`}
 function matchLive(p){if(!LIVE)return null;const k=norm(p.cap);if(k.length<16)return null;return LIVE.media.find(m=>norm(m.cap)===k)||null}
 function firstLine(c){return String(c||'').split('\n').find(x=>x.trim())||'Untitled'}
-let ui={grid:'plan',gridTo:null,month:null,filter:'all',taskView:'mine',openId:null,showDone:false};try{ui.trayHide=!!localStorage.getItem('sm-trayhide')}catch(e){}
+let ui={grid:'plan',gridTo:null,month:null,filter:'all',taskView:'mine',openId:null,showDone:false};try{ui.trayHide=!!localStorage.getItem('sm-trayhide');ui.trayWide=!!localStorage.getItem('sm-traywide')}catch(e){}
 
 function posts(){
   const out=SEED.map(p=>Object.assign({},p,STATE[p.id]||{},{seed:true}));
@@ -1902,8 +1946,9 @@ function tray(){const pl=ui.bkp||'all',hid=!!ui.trayHide;
   const S=posts().filter(p=>p.status!=='posted'&&live(p)&&p.date>=TODAY&&(pl==='all'||pillarOf(p)===pl)).sort((a,b)=>a.date.localeCompare(b.date));
   const touch=matchMedia('(hover:none)').matches;
   const item=(p,sch)=>`<button class="tri" data-open="${esc(p.id)}" data-drag="${esc(p.id)}" aria-label="${esc(p.title)}${sch?', scheduled '+esc(nice(p.date)):', not scheduled'}">${timg(p)}${sch?`<span class="trd">${esc(sd(p.date))}</span>`:''}<span class="trdot ${p.status}" aria-hidden="true"></span></button>`;
-  return `<section class="bankp tray ${hid?'hid':''}" aria-label="Posts to place"><div class="trh"><button class="trt" data-trayhide aria-expanded="${!hid}"><span class="trgrab" aria-hidden="true"></span><b>To place</b><span class="trn">${L.length} not scheduled</span></button><select aria-label="Category" data-bkp>${[['all','All categories']].concat(PILLARS()).map(x=>`<option value="${x[0]}" ${pl===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
-  ${hid?'':`<div class="trl" role="list">${L.map(p=>item(p,0)).join('')}${L.length&&S.length?'<span class="trsep" aria-hidden="true"></span>':''}${S.slice(0,40).map(p=>item(p,1)).join('')}${!L.length&&!S.length?'<p class="trempty">Nothing here for this category.</p>':''}</div><p class="trhint">${touch?'Hold a cover, then drag it onto a day':'Drag a cover onto a day'}</p>`}</section>`}
+  const desk=matchMedia('(min-width:900px)').matches,wide=desk&&!!ui.trayWide;
+  return `<section class="bankp tray ${hid&&!desk?'hid':''} ${wide?'wide':''}" aria-label="Posts to place"><div class="trh"><button class="trt" data-trayhide aria-expanded="${desk?wide:!hid}"><span class="trgrab" aria-hidden="true"></span><b>To place</b><span class="trn">${L.length} not scheduled</span></button><select aria-label="Category" data-bkp>${[['all','All categories']].concat(PILLARS()).map(x=>`<option value="${x[0]}" ${pl===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+  ${hid&&!desk?'':`<div class="trl" role="list">${L.map(p=>item(p,0)).join('')}${L.length&&S.length?'<span class="trsep" aria-hidden="true"></span>':''}${S.slice(0,40).map(p=>item(p,1)).join('')}${!L.length&&!S.length?'<p class="trempty">Nothing here for this category.</p>':''}</div><p class="trhint">${touch?'Hold a cover, then drag it onto a day':'Drag a cover onto a day'}</p>`}</section>`}
 function gSteps(){const ms=gMonths();return ['now'].concat(ms)}
 function gStepDef(){const ms=gMonths(),cm=TODAY.slice(0,7);return ms.includes(cm)?cm:(ms[0]||'now')}
 function gStepLabel(k,long){if(k==='now')return long?'Today':'Today';const d=pd(k+'-01'),y=d.getFullYear()!==pd(TODAY).getFullYear()?' '+String(d.getFullYear()).slice(2):'';return (long?'End of ':'')+(long?MONTHS[d.getMonth()]:MONTHS[d.getMonth()].slice(0,3))+y}
@@ -3143,7 +3188,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 addEventListener('hashchange',()=>{if(location.hash==='#bank'&&ui.bankY){const y=ui.bankY;ui.bankY=0;requestAnimationFrame(()=>window.scrollTo(0,y))}});
 function bankPanel(cls){const pl=ui.bkp||'all',L=posts().filter(p=>p.status!=='posted'&&(pl==='all'||pillarOf(p)===pl)).sort((a,b)=>(live(a)?1:0)-(live(b)?1:0)||(a.date||'').localeCompare(b.date||''));
   return `<section class="bankp ${cls||''}" aria-label="Content bank"><div class="bkh"><b>Bank</b><select aria-label="Category" data-bkp>${[['all','All categories']].concat(PILLARS()).map(x=>`<option value="${x[0]}" ${pl===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><span class="bkhint">${matchMedia('(hover:none)').matches?'Press and hold, then drag to a day':'Drag a post onto a day'}</span></div><div class="bkl">${L.length?L.map(p=>{const st=bankState(p);return `<button class="bki" data-open="${esc(p.id)}" data-drag="${esc(p.id)}" title="${esc(p.title)}">${timg(p)}<b>${esc(p.title)}</b><span class="bks ${st[0]}">${esc(st[1])}</span></button>`}).join(''):'<p class="empty">Nothing in this category.</p>'}</div></section>`}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-trayhide]');if(!t)return;e.preventDefault();e.stopPropagation();ui.trayHide=!ui.trayHide;try{localStorage.setItem('sm-trayhide',ui.trayHide?'1':'')}catch(x){}render()},true);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-trayhide]');if(!t)return;e.preventDefault();e.stopPropagation();if(matchMedia('(min-width:900px)').matches){ui.trayWide=!ui.trayWide;try{localStorage.setItem('sm-traywide',ui.trayWide?'1':'')}catch(x){}}else{ui.trayHide=!ui.trayHide;try{localStorage.setItem('sm-trayhide',ui.trayHide?'1':'')}catch(x){}}render()},true);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bpil],[data-bst],[data-banktog]');if(!t)return;const d=t.dataset;e.preventDefault();e.stopPropagation();
  if(d.bpil)ui.bpil=d.bpil;else if(d.bst)ui.bst=d.bst;else{ui.bank=!ui.bank;if(ui.bank&&ui.month==='parked')ui.month=null}render()},true);
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;if('bkp' in t.dataset){ui.bkp=t.value;render()}else if('ppil' in t.dataset&&ui.openId){const nm=(PILLARS().find(x=>x[0]===t.value)||[,''])[1];patch(ui.openId,{pillar:t.value},'Category set to '+nm);toast('Category: '+nm)}});
