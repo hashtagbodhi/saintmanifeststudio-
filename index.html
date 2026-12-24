@@ -3296,7 +3296,7 @@ function vToday(){
   const ps=posts().filter(live),al=posts(),M=myMonth(),mnm=MONTHS_L(TODAY),ot=whoN(other());
   const theirs=ps.filter(p=>inMonth(p.date)&&turnOf(p)===other());
   const why=p=>p.pub&&p.pub.state==='failed'?'Didn’t post: '+(p.pub.err||''):p.fixed&&p.status==='pending'&&p.fixed.what?whoN(p.fixed.by)+': “'+p.fixed.what+'”':answered(p)?'You replied. Is it done?':p.status==='changes'?((openNotes(p.id).filter(n=>n.who!==MAKER).pop()||{}).text||'Changes asked for'):p.status==='pending'?'Approve it, or ask for changes':missed(p)?'This did not go out. Post it by hand':'Approved and due. Post it by hand, then mark it posted';
-  const hr=new Date().getHours(),hi=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(role?', '+whoN(role):''),day=pd(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const hr=new Date().getHours(),hi=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'),day=pd(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   const N=notif(),wkL=[...Array(7)].map((_,i)=>addDays(TODAY,i)),lastD=ps.filter(p=>p.status!=='posted'&&p.date>=TODAY).map(p=>p.date).sort().pop();
   /* one list of everything that needs this person. The first one is large, with its answer beside it */
   const chk=checks(),wOf=p=>chk.find(z=>z.p&&z.p.id===p.id&&z.k!=='open');
@@ -3316,7 +3316,7 @@ function vToday(){
   const free=al.filter(p=>bankState(p)[0]==='free'),shelf=PILLARS().map(x=>[x,free.filter(p=>pillarOf(p)===x[0]&&p.slides&&p.slides.length).sort((a,b)=>(ORD[a.status]??3)-(ORD[b.status]??3)),free.filter(p=>pillarOf(p)===x[0]).length]).filter(x=>x[2]||x[0][0]!=='other');
   const bank2=`<section class="hbx hbank"><div class="hh"><h2>Content bank</h2><a href="#bank">Open bank</a></div><p class="hbl"><span><b>${free.length}</b> ready to schedule.</span> <span>${lastD?`Planned through <b>${tie(nice(lastD))}</b>.`:'Nothing planned ahead.'}</span></p><div class="hbs">${shelf.map(([x,L,n])=>`<a href="#bank-${x[0]}" data-bgs="free" class="${n<=3?'low':''}"><span class="hbc">${L.slice(0,3).reverse().map(p=>timg(p)).join('')||'<span class="ph"></span>'}</span><b>${esc(x[1])}</b><small>${n?n+(n<=3?' left':' ready'):'None left'}</small></a>`).join('')}</div></section>`;
   let lv='';if(LIVE){const wl=ps.filter(p=>p.status!=='posted').map(p=>[p,matchLive(p)]).filter(x=>x[1]);if(wl.length)lv=`<section class="hs livenm"><div class="sec"><h2>Live on Instagram, not marked posted</h2><span class="n">${wl.length}</span></div>`+wl.map(([p,m])=>`<div class="cm">${spr(m)}<div class="tx"><b>${esc(p.title)}</b><small>Went live ${tie(nice(lday(m.t)))}</small></div><div class="cacts"><button class="sbtn pri" data-markposted="${esc(p.id)}" data-on="${esc(lday(m.t))}">Mark posted</button></div></div>`).join('')+'</section>'}
-  return segNav()+`<div class="hm3"><header class="hhi"><h2>${esc(hi)}</h2><p>${tie(day)}</p></header>${need}${week2}${news}${bank2}${ideaMini()}${lv}</div>`;
+  return segNav()+`<div class="hm3"><header class="hhi"><h2>${esc(hi)}${role?`,<br>${esc(whoN(role))}!`:''}</h2><p>${tie(day)}</p></header>${need}${week2}${news}${bank2}${ideaMini()}${lv}</div>`;
 }
 /* ideas */
 function saveIdea(id,d){IDEAS=IDEAS.filter(x=>x.id!==id);if(d)IDEAS.push(Object.assign({id},d));render();if(!db){toast('Not saved: the shared database isn’t available here');return}(d?db.collection('ideas').doc(id).set(d):db.collection('ideas').doc(id).delete()).catch(()=>toast('Could not save the idea'))}
