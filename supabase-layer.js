@@ -23,7 +23,7 @@
 #sbGate[hidden]{display:none}#sbGate.out{opacity:0}
 #sbGate *{box-sizing:border-box}
 #sbGate .art{background:#1F3BB3;color:#fff;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:36px 40px 0;overflow:hidden;min-height:0}
-#sbGate .wm{font:400 26px/1 Signifier,Georgia,serif;margin:0}
+#sbGate .wm{width:112px;height:112px;margin:0;flex:none;background:#fff;-webkit-mask:url(f/stamp.png) center/contain no-repeat;mask:url(f/stamp.png) center/contain no-repeat}
 #sbGate .art svg{display:block;width:min(440px,78%);height:auto;max-height:70vh;margin:0 auto}
 #sbGate .leaf{transform-box:fill-box;transform-origin:left center;transform:scaleX(.96);transition:transform .75s cubic-bezier(.3,.9,.3,1)}
 #sbGate .glow{opacity:.12;transition:opacity .75s ease}
@@ -49,12 +49,12 @@
 @media(max-width:820px){
 #sbGate{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #sbGate .art{padding:max(18px,env(safe-area-inset-top)) 24px 0;height:clamp(150px,29vh,250px);flex-direction:row;align-items:flex-end}
-#sbGate .art .wm{align-self:flex-start;font-size:23px}
+#sbGate .art .wm{align-self:flex-start;width:76px;height:76px}
 #sbGate .art svg{width:auto;height:100%;max-height:none;margin:0 0 0 auto}
 #sbGate .side{justify-content:flex-start;padding:24px 24px max(20px,env(safe-area-inset-bottom))}
 #sbGate .in{max-width:440px;margin:0 auto}
 #sbGate h1{font-size:34px;margin-bottom:6px}#sbGate .lead{font-size:16px;margin-bottom:16px}#sbGate .f{margin-bottom:12px}#sbGate .foot{margin-top:8px}}
-@media(max-height:620px) and (max-width:820px){#sbGate .art{height:96px}#sbGate .foot{display:none}}
+@media(max-height:620px) and (max-width:820px){#sbGate .art{height:96px}#sbGate .art .wm{width:60px;height:60px}#sbGate .foot{display:none}}
 @media(prefers-reduced-motion:reduce){#sbGate,#sbGate .leaf,#sbGate .glow{transition:none}}`;
   const DOOR = `<svg viewBox="0 0 330 400" aria-hidden="true"><path class="glow" d="M66 352 20 400H310L252 352Z" fill="#8f9edb"/><path d="M70 352V146a89 89 0 0 1 178 0V352Z" fill="#FFE2A0"/><path d="M58 352V146a101 101 0 0 1 202 0V352" fill="none" stroke="#fff" stroke-width="3"/><g class="leaf"><path d="M70 352V146a89 89 0 0 1 178 0V352Z" fill="#1F3BB3" stroke="#fff" stroke-width="2.5"/><path d="M96 326V150a63 63 0 0 1 126 0V326Z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="231" cy="238" r="5" fill="#FFE2A0"/></g><path d="M12 352H318" stroke="#fff" stroke-width="3"/></svg>`;
   const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -76,7 +76,8 @@
     let box = document.getElementById('sbGate');
     if (!box) { box = el('div', { id: 'sbGate' }); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Sign in to the Saint Manifest studio'); document.body.append(box); }
     box.className = ''; box.hidden = false;
-    const art = el('div', { className: 'art' }, el('p', { className: 'wm', textContent: 'saint·manifest' }));
+    const mark = el('div', { className: 'wm' }); mark.setAttribute('role', 'img'); mark.setAttribute('aria-label', 'Saint Manifest');
+    const art = el('div', { className: 'art' }, mark);
     art.insertAdjacentHTML('beforeend', DOOR);
     const card = el('div', { className: 'in' });
     box.replaceChildren(art, el('div', { className: 'side' }, card));
